@@ -6,7 +6,18 @@ import (
 )
 
 func main() {
-	callCustomErrorHandling()
+	callPointerManipulation()
+}
+
+func callPointerManipulation () {
+	i := 20
+	var num *int = &i
+	fmt.Println(phase1.PointerManipulation(num))
+}
+
+func callStructAndMethod() {
+	r := phase1.Rectangle{10, 0}
+	phase1.PrintArea(r)
 }
 
 func callCustomErrorHandling () {
