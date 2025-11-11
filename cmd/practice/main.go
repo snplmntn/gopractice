@@ -2,11 +2,55 @@ package main
 
 import (
 	"fmt"
+	"sync"
+	"time"
+
 	"github.com/snplmntn/gopractice/phase1"
+	"github.com/snplmntn/gopractice/phase2"
 )
 
 func main() {
-	callPointerManipulation()
+	callGenerics()
+}
+
+func callGenerics() {
+	var integers = []int{1, 2, 3}
+	var floaters = []float32{2.1, 1.3, 3.5}
+
+	fmt.Printf("\nResult for integers: %v", phase2.Calculate(&integers))
+	fmt.Printf("\nResult for floaters: %v", phase2.Calculate(&floaters))
+
+}
+
+func callChannel() {
+	var chickenChannel = make(chan string)
+	var tofuChannel = make(chan string)
+	var websites = []string{"shopee.ph", "lazada.com", "datablitz.com", "laundrykingmnl.com"}
+	var MAX_CHICKEN_PRICE float32 = 140
+	var MAX_TOFU_PRICE float32 = 10
+
+	for i:=range websites {
+		go phase2.CheckChickenPrice(&websites[i], &chickenChannel, &MAX_CHICKEN_PRICE)
+		go phase2.CheckTofuPrice(&websites[i], &tofuChannel, &MAX_TOFU_PRICE)
+	}
+	phase2.SendMessage(&chickenChannel, &tofuChannel)
+}
+	
+
+func callGoRoutine() {
+	var rw = sync.RWMutex{}
+	var wg = sync.WaitGroup{}
+	var dbData = []string{"id1", "id2", "id3", "id4", "id5"}
+	var results = []string{}
+
+	t0 := time.Now()
+	for i:=range dbData {
+		wg.Add(1)
+		go phase2.DbCall(i, dbData, &wg, &rw, &results)
+	}
+	wg.Wait()
+	fmt.Printf("\n\nTotal execution time: %v", time.Since(t0))
+	fmt.Printf("\nResults: %v", results)
 }
 
 func callPointerManipulation () {
