@@ -5,13 +5,25 @@ import (
 	"sync"
 	"time"
 
+	"github.com/joho/godotenv"
+	log "github.com/sirupsen/logrus"
 	"github.com/snplmntn/gopractice/phase1"
 	"github.com/snplmntn/gopractice/phase2"
 )
 
+
 func main() {
 	callGenerics()
 }
+
+func init() {
+    // Load .env file
+    if err := godotenv.Load(); err != nil {
+        log.Println("No .env file found or error loading it:", err)
+        // Not fatal—program can continue with env vars set elsewhere
+    }
+}
+
 
 func callGenerics() {
 	var integers = []int{1, 2, 3}

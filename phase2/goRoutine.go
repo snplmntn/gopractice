@@ -12,7 +12,7 @@ func DbCall(i int, dbData []string, wg *sync.WaitGroup, rw *sync.RWMutex, result
 	time.Sleep(time.Duration(delay)*time.Millisecond)
 	// fmt.Println("The result from the database is: ", dbData[i])
 	save(results, dbData[i], rw)
-	log(*results, rw)
+	logResults(*results, rw)
 	wg.Done()
 }
 
@@ -22,7 +22,7 @@ func save(results *[]string, result string, rw *sync.RWMutex) {
 	rw.Unlock()
 }
 
-func log(results []string, rw *sync.RWMutex) {
+func logResults(results []string, rw *sync.RWMutex) {
 	rw.RLock()
 	fmt.Printf("\nCurrent Values: %v", results)
 	rw.RUnlock()
